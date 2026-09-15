@@ -1,4 +1,22 @@
-vim.g.clipboard = "osc52" --- Better sequence to integrate clipboard with tmux
+local paste = function()
+  return {
+    vim.fn.split(vim.fn.getreg(""), "\n"),
+    vim.fn.getregtype(""),
+  }
+end
+
+vim.o.clipboard = "unnamedplus"
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = {
+    ["+"] = paste,
+    ["*"] = paste,
+  },
+} --- Better sequence to integrate clipboard with tmux
 vim.g.mapleader = " "     --- <space> is leader
 
 --- Disable providers that I'm not using
