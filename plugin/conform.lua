@@ -19,3 +19,7 @@ require("conform").setup({
 })
 
 vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
+
+vim.keymap.set("n", "<leader>bf", function()
+  require("conform").format()
+end, { desc = "Format buffer" })

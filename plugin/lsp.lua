@@ -12,6 +12,7 @@ vim.lsp.enable({
   "lua_ls",
   "terraformls",
 })
+
 local augroup = vim.api.nvim_create_augroup("personal.lsp", { clear = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -33,8 +34,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     vim.lsp.completion.enable(true, client.id, buf, { autotrigger = autotrigger })
-
-    vim.keymap.set("n", "<leader>F", vim.lsp.buf.format, { desc = "[F]ormat", buf = buf })
   end,
 })
 
