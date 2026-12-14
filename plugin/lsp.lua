@@ -12,9 +12,6 @@ vim.lsp.enable({
   "lua_ls",
   "terraformls",
 })
---- I experienced some LSP clients freezing up, causing Neovim to hang
---- We have to temporarily disable semantic tokens provider to remediate
---- @see https://github.com/neovim/neovim/issues/36257
 local augroup = vim.api.nvim_create_augroup("personal.lsp", { clear = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -26,10 +23,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if not client then
       return
-    end
-
-    if client.name == "terraformls" and client.server_capabilities then
-      client.server_capabilities.semanticTokensProvider = nil
     end
 
     local autotrigger = false
