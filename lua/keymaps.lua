@@ -18,3 +18,25 @@ vim.keymap.set("i", "<Tab>", function()
 
   return "<Tab>"
 end, { expr = true, desc = "Accept completion, jump to next snippet placeholder, or insert tab" })
+
+vim.keymap.set("n", "<leader>bd", function()
+  local buf = vim.api.nvim_get_current_buf()
+
+  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+    vim.api.nvim_win_call(win, function()
+      local alt = vim.fn.bufnr("#")
+
+      if alt > 0 and alt ~= buf and vim.fn.buflisted(alt) == 1 then
+        vim.cmd.buffer(alt)
+      else
+        vim.cmd.bprevious()
+      end
+
+      if vim.api.nvim_win_get_buf(win) == buf then
+        vim.cmd.enew()
+      end
+    end)
+  end
+
+  vim.cmd("confirm bdelete " .. buf)
+end, { desc = "Delete buffer, keep window" })
