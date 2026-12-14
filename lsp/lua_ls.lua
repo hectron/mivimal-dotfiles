@@ -18,7 +18,7 @@ local function plugin_libraries()
   local pack_dir = vim.fn.stdpath("data") .. "/site/pack/"
 
   for _, dir in ipairs(vim.api.nvim_get_runtime_file("lua", true)) do
-    if vim.startswith(dir, pack_dir) and not dir:find("/nvim-lspconfig/", 1, true) then
+    if vim.startswith(dir, pack_dir) then
       table.insert(libraries, dir)
     end
   end
@@ -27,6 +27,13 @@ local function plugin_libraries()
 end
 
 return {
+  cmd = { "lua-language-server" },
+  filetypes = { "lua" },
+  root_markers = {
+    { ".emmyrc.json", ".luarc.json", ".luarc.jsonc" },
+    { ".luacheckrc", ".stylua.toml", "stylua.toml", "selene.toml", "selene.yml" },
+    { ".git" },
+  },
   handlers = {
     ["workspace/configuration"] = function(err, params, ctx)
       local client = vim.lsp.get_client_by_id(ctx.client_id)
@@ -59,6 +66,9 @@ return {
     })
   end,
   settings = {
-    Lua = {},
+    Lua = {
+      codeLens = { enable = true },
+      hint = { enable = true, semicolon = "Disable" },
+    },
   },
 }

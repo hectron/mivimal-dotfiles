@@ -19,9 +19,10 @@ In order to enhance Neovim, we need to install tools which provide functionality
 
 Historically, this is done via Mason. In order to keep the set up light and portable, I'm opting to use [mise][mise] as the tool provider instead; whenever a new LSP, formatter, etc needs to be added, it should be installed via [mise][mise].
 
-Rather than leveraging the `./lsp` directory, we rely on **neovim/nvim-lspconfig** to provide LSP server configurations. **In order to get LSPs working**:
+Server configurations live in the `./lsp` directory, one file per server, using Neovim's built-in `vim.lsp.config` (see `:h lsp-config`). **In order to get LSPs working**:
 
 1. Install new LSP via [mise][mise]
-1. Enable the LSP by adding an entry to the `vim.lsp.enable` table.
+1. Add `lsp/<name>.lua` returning at least `cmd`, `filetypes`, and `root_markers`. [nvim-lspconfig's `lsp/` directory](https://github.com/neovim/nvim-lspconfig/tree/master/lsp) is a good reference.
+1. Enable the LSP by adding an entry to the `vim.lsp.enable` table in `plugin/lsp.lua`.
 
 [mise]: https://mise.jdx.dev/
