@@ -15,6 +15,8 @@ require("mini.ai").setup({
     inside_next = "iN",
     around_last = "aL",
     inside_last = "iL",
+    goto_left = "",
+    goto_right = "",
   },
 })
 require("mini.icons").setup()
