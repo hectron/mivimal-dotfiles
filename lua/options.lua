@@ -14,4 +14,5 @@ vim.opt.smartcase = true
 vim.opt.grepprg = "rg --vimgrep --smart-case"
 vim.opt.termguicolors = true
 vim.opt.laststatus = 3
+vim.opt.updatetime = 250
 vim.opt.showtabline = 1
