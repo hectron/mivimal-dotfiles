@@ -116,10 +116,6 @@ _G.tools = {
       WhileStatement = " 󰑖 ",
     },
   },
-  nonprog_modes = {
-    ["markdown"] = true,
-    ["text"] = true,
-  },
 }
 
 tools.get_path_root = function(filepath)
@@ -149,17 +145,4 @@ for key, value in pairs(_G.tools.ui.kind_icons) do
   icons_spaced[key] = value .. " "
 end
 
--- insert grouping separators in numbers
--- viml regex: https://stackoverflow.com/a/42911668
--- lua pattern: stolen from Akinsho
-tools.group_number = function(num, sep)
-  if num < 999 then
-    return tostring(num)
-  end
-
-  num = tostring(num)
-  return num:reverse():gsub("(%d%d%d)", "%1" .. sep):reverse():gsub("^,", "")
-end
-
-tools.os_sep = package.config:sub(1, 1)
 tools.ui.kind_icons_spaced = icons_spaced
