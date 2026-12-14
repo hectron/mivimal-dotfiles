@@ -4,6 +4,7 @@ vim.opt.completeopt = { "fuzzy", "menuone", "noselect", "popup" }
 vim.opt.autocomplete = true
 vim.opt.pumborder = "rounded"
 vim.opt.pumheight = 7
+vim.opt.winborder = "rounded"
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
 vim.opt.number = true
