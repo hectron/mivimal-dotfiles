@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "canola.nvim": {
-      "rev": "88af183e96724cca98a4602511061662cd5e88f3",
-      "src": "https://github.com/barrettruth/canola.nvim"
-    },
     "conform.nvim": {
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"
@@ -39,6 +35,10 @@
     "obsidian.nvim": {
       "rev": "07f94ef04a417555ee56a5895ddeb740f2de0033",
       "src": "https://github.com/obsidian-nvim/obsidian.nvim"
+    },
+    "oil.nvim": {
+      "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
+      "src": "https://github.com/stevearc/oil.nvim"
     },
     "rose-pine": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
