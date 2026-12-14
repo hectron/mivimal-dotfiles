@@ -25,3 +25,11 @@ end, { desc = "Grep word under cursor" })
 vim.keymap.set("n", "<leader>fr", function()
   require("fzf-lua").resume()
 end, { desc = "Resume last picker" })
+
+vim.keymap.set("n", "<leader>fd", function()
+  require("fzf-lua").diagnostics_document()
+end, { desc = "Buffer diagnostics" })
+
+vim.keymap.set("n", "<leader>fD", function()
+  require("fzf-lua").diagnostics_workspace()
+end, { desc = "Workspace diagnostics" })
