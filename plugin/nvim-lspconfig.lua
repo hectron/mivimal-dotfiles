@@ -25,7 +25,10 @@ end
 --- I experienced some LSP clients freezing up, causing Neovim to hang
 --- We have to temporarily disable semantic tokens provider to remediate
 --- @see https://github.com/neovim/neovim/issues/36257
+local augroup = vim.api.nvim_create_augroup("personal.lsp", { clear = true })
+
 vim.api.nvim_create_autocmd("LspAttach", {
+  group = augroup,
   ---@param args vim.event.lspattach.data
   callback = function(args)
     local buf = args.buf
@@ -53,7 +56,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 --- Inline lsp progress
 vim.api.nvim_create_autocmd("LspProgress", {
-  buffer = vim.fn.bufnr(),
+  group = augroup,
   callback = function(ev)
     local value = ev.data.params.value
 
