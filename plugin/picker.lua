@@ -18,6 +18,6 @@ vim.keymap.set("n", "<leader>fh", function()
   require("fzf-lua").helptags()
 end, { desc = "Help tags" })
 
-vim.keymap.set("n", "<leader>fc", function()
+vim.keymap.set("n", "<leader>fw", function()
   require("fzf-lua").grep_cword()
-end, { desc = "Search word" })
+end, { desc = "Grep word under cursor" })
