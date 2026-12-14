@@ -20,9 +20,6 @@ vim.keymap.set("i", "<Tab>", function()
   return "<Tab>"
 end, { expr = true, desc = "Accept completion, jump to next snippet placeholder, or insert tab" })
 
--- Neovim News
-vim.keymap.set("n", "<leader>N", "<cmd>help news<cr>", { desc = "Neovim [N]ews" })
-
 -- Vim pack keymap
 vim.keymap.set("n", "<leader>Pl", function()
   vim.pack.update(nil, { offline = true })
