@@ -1,4 +1,5 @@
 [tools]
 lua-language-server = "latest"
+stylua = "latest"
 terraform-ls = "latest"
-television = "latest"
+tree-sitter = "latest"
