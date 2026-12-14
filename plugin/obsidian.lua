@@ -1,25 +1,26 @@
 vim.pack.add({ "https://github.com/obsidian-nvim/obsidian.nvim" })
 
-local workspaces = vim.iter({
-      {
-        name = "personal",
-        path = "~/me/notes"
-      },
-      {
-        name = "work",
-        path = os.getenv("WORK_NOTES_DIR")
-      }
-    })
-    :filter(function(workspace)
-      local path = workspace.path
+local workspaces = vim
+  .iter({
+    {
+      name = "personal",
+      path = "~/me/notes",
+    },
+    {
+      name = "work",
+      path = os.getenv("WORK_NOTES_DIR"),
+    },
+  })
+  :filter(function(workspace)
+    local path = workspace.path
 
-      if not path or path == "" then
-        return false
-      end
+    if not path or path == "" then
+      return false
+    end
 
-      return vim.fn.isdirectory(vim.fs.abspath(workspace.path)) == 1
-    end)
-    :totable()
+    return vim.fn.isdirectory(vim.fs.abspath(workspace.path)) == 1
+  end)
+  :totable()
 
 require("obsidian").setup({
   legacy_commands = false,

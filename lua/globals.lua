@@ -17,7 +17,7 @@ vim.g.clipboard = {
     ["*"] = paste,
   },
 } --- Better sequence to integrate clipboard with tmux
-vim.g.mapleader = " "     --- <space> is leader
+vim.g.mapleader = " " --- <space> is leader
 
 --- Disable providers that I'm not using
 vim.g.loaded_node_provider = 0
@@ -156,7 +156,9 @@ end
 -- viml regex: https://stackoverflow.com/a/42911668
 -- lua pattern: stolen from Akinsho
 tools.group_number = function(num, sep)
-  if num < 999 then return tostring(num) end
+  if num < 999 then
+    return tostring(num)
+  end
 
   num = tostring(num)
   return num:reverse():gsub("(%d%d%d)", "%1" .. sep):reverse():gsub("^,", "")
@@ -210,7 +212,9 @@ tools.get_git_state = function(root)
 
   for _, line in ipairs(git_state_lines_arr) do
     local key, value = line:match("^# branch%.(%S+)%s+(.+)$")
-    if key then git_state_tbl[key] = value end
+    if key then
+      git_state_tbl[key] = value
+    end
   end
 
   if git_state_tbl.ab then

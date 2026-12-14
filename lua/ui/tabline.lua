@@ -28,19 +28,16 @@ function M.render()
     for _, buf in ipairs(vim.fn.tabpagebuflist(tab)) do
       if vim.fn.buflisted(buf) == 1 then
         local n = vim.fn.bufname(buf)
-        if n == "" then n = "[No Name]" end
+        if n == "" then
+          n = "[No Name]"
+        end
         table.insert(names, (vim.fn.fnamemodify(n, ":t"):gsub("%%", "%%%%")))
       end
     end
-    table.insert(
-      out,
-      string.format("%s %s %s ", hl, icon, table.concat(names, " "))
-    )
+    table.insert(out, string.format("%s %s %s ", hl, icon, table.concat(names, " ")))
   end
 
-  return color_utils.wrap_in_highlight("    ", "TabLineFill")
-      .. table.concat(out)
-      .. "%#TabLineFill#"
+  return color_utils.wrap_in_highlight("    ", "TabLineFill") .. table.concat(out) .. "%#TabLineFill#"
 end
 
 return M

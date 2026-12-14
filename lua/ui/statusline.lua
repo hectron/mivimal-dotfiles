@@ -31,7 +31,7 @@ local file_icon_for = function(fname)
   local icon, hl, _ = MiniIcons.get("file", fname)
 
   return table.concat({
-    color_utils.wrap_in_highlight(icon, hl)
+    color_utils.wrap_in_highlight(icon, hl),
   })
 end
 
@@ -131,32 +131,29 @@ local render_file_info = function()
   local word_count = vim.fn.wordcount()
 
   if not word_count.visual_words then
-    return str .. string.format(
-      "%3s lines  %3s words",
-      lines,
-      tools.group_number(word_count.words, ",")
-    )
+    return str .. string.format("%3s lines  %3s words", lines, tools.group_number(word_count.words, ","))
   end
 
   local virual_lines = math.abs(vim.fn.line(".") - vim.fn.line("v")) + 1
 
-  return str .. string.format(
-    "%3s lines %3s words  %3s chars",
-    tools.group_number(virual_lines, ","),
-    tools.group_number(word_count.visual_words, ","),
-    tools.group_number(word_count.visual_chars, ",")
-  )
+  return str
+    .. string.format(
+      "%3s lines %3s words  %3s chars",
+      tools.group_number(virual_lines, ","),
+      tools.group_number(word_count.visual_words, ","),
+      tools.group_number(word_count.visual_chars, ",")
+    )
 end
 
 local render_scrollbar = function()
-  local cur = vim.fn.line('.')
-  local total = vim.fn.line('$')
+  local cur = vim.fn.line(".")
+  local total = vim.fn.line("$")
   if cur == 1 then
-    return 'Top'
+    return "Top"
   elseif cur == total then
-    return 'Bot'
+    return "Bot"
   else
-    return string.format('%2d%%%%', math.floor(cur / total * 100))
+    return string.format("%2d%%%%", math.floor(cur / total * 100))
   end
 end
 
@@ -193,7 +190,7 @@ M.render = function()
     -- git = render_git_info(root),
     modifiable = vim.api.nvim_get_option_value("modifiable", { buf = buf })
         and (vim.api.nvim_get_option_value("modified", { buf = buf }) and icon.modified or "")
-        or icon.nomodifiable,
+      or icon.nomodifiable,
     read_only = vim.api.nvim_get_option_value("readonly", { buf = buf }) and icon.readonly or "",
     seperator = seperator,
     diagnostics = render_diagnostics(),
