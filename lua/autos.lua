@@ -24,14 +24,6 @@ vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   end,
 })
 
-vim.api.nvim_create_autocmd("UIEnter", {
-  desc = "Use the new ui2 interface",
-  group = augroup,
-  callback = function()
-    require('vim._core.ui2').enable()
-  end,
-})
-
 vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   desc = "OSC11 sync to prevent border around terminal",
   group = augroup,
