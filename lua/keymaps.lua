@@ -19,12 +19,3 @@ vim.keymap.set("i", "<Tab>", function()
 
   return "<Tab>"
 end, { expr = true, desc = "Accept completion, jump to next snippet placeholder, or insert tab" })
-
--- Vim pack keymap
-vim.keymap.set("n", "<leader>Pl", function()
-  vim.pack.update(nil, { offline = true })
-end, { desc = "[P]ack [l]ist" })
-
-vim.keymap.set("n", "<leader>Ps", function()
-  vim.pack.update(nil, { target = "lockfile" })
-end, { desc = "[P]ack [s]ync" })
