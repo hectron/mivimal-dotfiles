@@ -12,13 +12,6 @@ vim.lsp.enable({
   "lua_ls",
   "terraformls",
 })
--- NOTE: you don't need this is you are on neovim 0.13 (nightly)
--- HACK: to trigger on every ASCII char
-local chars = {}
-for i = 32, 126 do
-  table.insert(chars, string.char(i))
-end
-
 --- I experienced some LSP clients freezing up, causing Neovim to hang
 --- We have to temporarily disable semantic tokens provider to remediate
 --- @see https://github.com/neovim/neovim/issues/36257
@@ -39,12 +32,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
       client.server_capabilities.semanticTokensProvider = nil
     end
 
-    if client.name == "obsidian-ls" and client.server_capabilities.completionProvider then
-      client.server_capabilities.completionProvider.triggerCharacters = chars
+    local autotrigger = false
+
+    if client.name == "obsidian-ls" then
       vim.bo[buf].completeopt = "menuone,noselect,fuzzy,nosort"
+      autotrigger = true
     end
 
-    vim.lsp.completion.enable(true, client.id, buf, { autotrigger = true })
+    vim.lsp.completion.enable(true, client.id, buf, { autotrigger = autotrigger })
 
     vim.keymap.set("n", "<leader>F", vim.lsp.buf.format, { desc = "[F]ormat", buf = buf })
   end,
