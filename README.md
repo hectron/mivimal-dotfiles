@@ -26,3 +26,10 @@ Server configurations live in the `./lsp` directory, one file per server, using 
 1. Enable the LSP by adding an entry to the `vim.lsp.enable` table in `plugin/lsp.lua`.
 
 [mise]: https://mise.jdx.dev/
+
+## Stock keys this config overrides
+
+Plugins don't take keys that already mean something in stock Neovim, with two deliberate exceptions:
+
+- `-` opens the parent directory in oil.nvim (stock `-` moves to the first non-blank character of the previous line, close to `k`).
+- `gs` is the prefix for mini.surround (`gsa`, `gsd`, `gsr`, …). Stock `gs` sleeps for a second.
