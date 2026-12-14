@@ -12,10 +12,6 @@
       "rev": "05e44d38de0a79c11fba5f7bf8138791b1dbdd1e",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
-    "helpview.nvim": {
-      "rev": "06006b471890f19efeb199ffab5da49a2d624619",
-      "src": "https://github.com/OXY2DEV/helpview.nvim"
-    },
     "markview.nvim": {
       "rev": "5d9fc2aa6dd1c2fbdc7a68bc79b300e9967b21ff",
       "src": "https://github.com/OXY2DEV/markview.nvim"
