@@ -11,14 +11,17 @@ vim.keymap.set({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up",
 vim.keymap.set("n", "<S-h>", "<cmd>bprev<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 
--- <Tab> completion option
-vim.keymap.set('i', '<Tab>', function()
+vim.keymap.set("i", "<Tab>", function()
   if vim.fn.pumvisible() == 1 then
-    return '<C-y>'
+    return "<C-y>"
   end
 
-  return '<Tab>'
-end, { expr = true, desc = 'Completion: Accept completion or new line' })
+  if vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
+
+  return "<Tab>"
+end, { expr = true, desc = "Accept completion, jump to next snippet placeholder, or insert tab" })
 
 -- Neovim News
 vim.keymap.set("n", "<leader>N", "<cmd>help news<cr>", { desc = "Neovim [N]ews" })
