@@ -39,4 +39,4 @@ vim.keymap.set("n", "<leader>os", "<Cmd>Obsidian search<CR>", { desc = "[o]bsidi
 vim.keymap.set("n", "<leader>oq", "<Cmd>Obsidian quick_switch<CR>", { desc = "[o]bsidian [q]uick switch" })
 vim.keymap.set("n", "<leader>on", "<Cmd>Obsidian new<CR>", { desc = "[o]bsidian [n]ote" })
 vim.keymap.set("n", "<leader>ot", "<Cmd>Obsidian tags<CR>", { desc = "[o]bsidian [t]ags" })
-vim.keymap.set("n", "<leader>oT", "<Cmd>Obsidian toc<CR>", { desc = "[o]bsidian [T]OC" })
+vim.keymap.set("n", "<leader>oc", "<Cmd>Obsidian toc<CR>", { desc = "[o]bsidian table of [c]ontents" })
