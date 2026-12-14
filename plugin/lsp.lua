@@ -35,8 +35,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
 
-    --- hack for the terraform provider hanging
-    if client.server_capabilities then
+    if client.name == "terraformls" and client.server_capabilities then
       client.server_capabilities.semanticTokensProvider = nil
     end
 
