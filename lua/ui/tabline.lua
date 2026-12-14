@@ -29,7 +29,7 @@ function M.render()
       if vim.fn.buflisted(buf) == 1 then
         local n = vim.fn.bufname(buf)
         if n == "" then n = "[No Name]" end
-        table.insert(names, vim.fn.fnamemodify(n, ":t"))
+        table.insert(names, (vim.fn.fnamemodify(n, ":t"):gsub("%%", "%%%%")))
       end
     end
     table.insert(

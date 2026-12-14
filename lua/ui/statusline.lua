@@ -23,6 +23,10 @@ local function esc_str(str)
   return str:gsub("([%(%)%%%+%-%*%?%[%]%^%$])", "%%%1")
 end
 
+local function stl_escape(str)
+  return (str:gsub("%%", "%%%%"))
+end
+
 local file_icon_for = function(fname)
   local icon, hl, _ = MiniIcons.get("file", fname)
 
@@ -53,7 +57,7 @@ local render_project = function(root, filename)
     padding,
     icon,
     padding,
-    project_path,
+    stl_escape(project_path),
     " ›",
   })
 end
@@ -65,7 +69,7 @@ local render_path = function(root, fname)
     filename = "[No Name]"
   end
 
-  local filename_with_icon = file_icon_for(fname) .. padding .. filename
+  local filename_with_icon = file_icon_for(fname) .. padding .. stl_escape(filename)
 
   if vim.bo.buftype == "help" then
     return filename_with_icon
@@ -75,7 +79,7 @@ local render_path = function(root, fname)
     local dir_path = vim.fn.fnamemodify(fname, ":h") .. tools.os_sep
     dir_path = dir_path:gsub("^" .. esc_str(root) .. tools.os_sep, "")
 
-    return dir_path .. padding .. filename_with_icon
+    return stl_escape(dir_path) .. padding .. filename_with_icon
   end
 
   return filename_with_icon
