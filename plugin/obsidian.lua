@@ -33,22 +33,6 @@ require("obsidian").setup({
   workspaces = workspaces,
 })
 
--- NOTE: you don't need this is you are on neovim 0.13 (nightly)
--- HACK: to trigger on every ASCII char
-local chars = {}
-for i = 32, 126 do
-  table.insert(chars, string.char(i))
-end
-
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client and client.name == "obsidian-ls" then
-      client.server_capabilities.completionProvider.triggerCharacters = chars -- HACK:
-    end
-  end,
-})
-
 vim.keymap.set("n", "<leader>od", "<Cmd>Obsidian today<CR>", { desc = "[o]bsidian [d]iary (today)" })
 vim.keymap.set("n", "<leader>os", "<Cmd>Obsidian search<CR>", { desc = "[o]bsidian [s]earch" })
 vim.keymap.set("n", "<leader>oq", "<Cmd>Obsidian quick_switch<CR>", { desc = "[o]bsidian [q]uick switch" })
