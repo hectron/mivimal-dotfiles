@@ -13,7 +13,7 @@ local function is_neovim_lua(root)
 end
 
 local function plugin_libraries()
-  local libraries = { vim.env.VIMRUNTIME, "${3rd}/luv/library" }
+  local libraries = { vim.env.VIMRUNTIME .. "/lua", "${3rd}/luv/library" }
 
   local pack_dir = vim.fn.stdpath("data") .. "/site/pack/"
 
@@ -27,6 +27,17 @@ local function plugin_libraries()
 end
 
 return {
+  handlers = {
+    ["workspace/configuration"] = function(err, params, ctx)
+      local client = vim.lsp.get_client_by_id(ctx.client_id)
+
+      if client and client.workspace_folders and params.items[1] and not params.items[1].scopeUri then
+        return {}
+      end
+
+      return vim.lsp.handlers["workspace/configuration"](err, params, ctx)
+    end,
+  },
   on_init = function(client)
     local root = client.workspace_folders and client.workspace_folders[1].name
 
@@ -37,11 +48,13 @@ return {
     client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua or {}, {
       runtime = {
         version = "LuaJIT",
-        path = { "lua/?.lua", "lua/?/init.lua" },
+        path = { "?.lua", "?/init.lua" },
+        pathStrict = true,
       },
       workspace = {
         checkThirdParty = false,
-        library = plugin_libraries(),
+        library = vim.list_extend(plugin_libraries(), { root and root .. "/lua" }),
+        ignoreDir = { "/lua" },
       },
     })
   end,
