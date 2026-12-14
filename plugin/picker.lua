@@ -6,9 +6,9 @@ vim.keymap.set("n", "<Leader><Leader>", function()
   require("fzf-lua").files()
 end, { desc = "Find files" })
 
-vim.keymap.set("n", "<leader>be", function()
+vim.keymap.set("n", "<leader>bb", function()
   require("fzf-lua").buffers()
-end, { desc = "Buffer explorer" })
+end, { desc = "Pick buffer" })
 
 vim.keymap.set("n", "<leader>fg", function()
   require("fzf-lua").live_grep_native()
