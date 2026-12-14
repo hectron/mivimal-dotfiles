@@ -28,9 +28,14 @@ vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   desc = "OSC11 sync to prevent border around terminal",
   group = augroup,
   callback = function()
+    if #vim.api.nvim_list_uis() == 0 then
+      return
+    end
+
     local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
 
     if not normal.bg then
+      io.write("\027]111\027\\")
       return
     end
 
