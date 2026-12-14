@@ -21,3 +21,7 @@ end, { desc = "Help tags" })
 vim.keymap.set("n", "<leader>fw", function()
   require("fzf-lua").grep_cword()
 end, { desc = "Grep word under cursor" })
+
+vim.keymap.set("n", "<leader>fr", function()
+  require("fzf-lua").resume()
+end, { desc = "Resume last picker" })
