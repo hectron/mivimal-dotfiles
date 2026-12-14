@@ -40,7 +40,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       client.server_capabilities.semanticTokensProvider = nil
     end
 
-    if client.name == "obsidian-ls" then
+    if client.name == "obsidian-ls" and client.server_capabilities.completionProvider then
       client.server_capabilities.completionProvider.triggerCharacters = chars
       vim.bo[buf].completeopt = "menuone,noselect,fuzzy,nosort"
     end
