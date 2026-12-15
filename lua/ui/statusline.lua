@@ -30,7 +30,7 @@ local function set_highlights()
 end
 
 local function hl(text, group)
-  return color_utils.wrap_in_highlight(text, group)
+  return "%#" .. group .. "#" .. text .. "%*"
 end
 
 local function escape(str)
