@@ -117,6 +117,6 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 
 local stock = vim.api.nvim_get_option_info2("statusline", {}).default
 
-vim.opt.statusline = "%{%v:lua.require('ui.statusline').render()%}" .. stock
+_G.Statusline = M
 
-return M
+vim.opt.statusline = "%{%v:lua.Statusline.render()%}" .. stock
