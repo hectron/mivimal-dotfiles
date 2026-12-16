@@ -12,6 +12,7 @@ vim.opt.relativenumber = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.grepprg = "rg --vimgrep --smart-case"
+vim.opt.switchbuf = "useopen,uselast"
 vim.opt.termguicolors = true
 vim.opt.laststatus = 3
 vim.opt.updatetime = 250
