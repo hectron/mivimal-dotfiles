@@ -1,5 +1,6 @@
-require("lazydev").setup({
-  library = {
-    { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-  },
-})
+local window = vim.wo[0][0]
+window.foldmethod = "expr"
+window.foldexpr = vim.treesitter.foldexpr
+window.foldlevel = 99
+
+vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "") .. "\n setlocal foldmethod< foldlevel<"

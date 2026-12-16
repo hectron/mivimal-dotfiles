@@ -1,5 +1,3 @@
-vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
-
 vim.lsp.config("*", {
   capabilities = {
     textDocument = {
@@ -8,7 +6,6 @@ vim.lsp.config("*", {
       },
     },
   },
-  root_markers = { ".git" },
 })
 
 vim.lsp.enable({
@@ -16,26 +13,33 @@ vim.lsp.enable({
   "terraformls",
 })
 
---- I experienced some LSP clients freezing up, causing Neovim to hang
---- We have to temporarily disable semantic tokens provider to remediate
---- @see https://github.com/neovim/neovim/issues/36257
+local augroup = vim.api.nvim_create_augroup("personal.lsp", { clear = true })
+
 vim.api.nvim_create_autocmd("LspAttach", {
+  group = augroup,
   ---@param args vim.event.lspattach.data
   callback = function(args)
     local buf = args.buf
     local client = vim.lsp.get_client_by_id(args.data.client_id)
 
-    if client and client.server_capabilities then
-      client.server_capabilities.semanticTokensProvider = nil
+    if not client then
+      return
     end
 
-    vim.keymap.set("n", "<leader>F", vim.lsp.buf.format, { desc = "[F]ormat", buf = buf })
+    local autotrigger = false
+
+    if client.name == "obsidian-ls" then
+      vim.bo[buf].completeopt = "menuone,noselect,fuzzy,nosort"
+      autotrigger = true
+    end
+
+    vim.lsp.completion.enable(true, client.id, buf, { autotrigger = autotrigger })
   end,
 })
 
 --- Inline lsp progress
 vim.api.nvim_create_autocmd("LspProgress", {
-  buffer = vim.fn.bufnr(),
+  group = augroup,
   callback = function(ev)
     local value = ev.data.params.value
 

@@ -1,232 +1,122 @@
 local M = {}
-local pms = vim.api.nvim_get_hl(0, { name = "PmenuSel", link = false })
-local dir = vim.api.nvim_get_hl(0, { name = "Directory", link = false })
-local vis = vim.api.nvim_get_hl(0, { name = "Visual", link = false })
-vim.api.nvim_set_hl(0, "StlMode", { fg = pms.fg, bg = vis.bg })
-vim.api.nvim_set_hl(0, "StlGit", { fg = dir.fg, bg = pms.bg })
 
 local modes = {
-  n = "NORMAL",
-  i = "INSERT",
-  v = "VISUAL",
-  V = "V-LINE",
-  ["\22"] = "V-BLOCK",
-  c = "COMMAND",
-  t = "TERMINAL",
-  R = "REPLACE",
-  s = "SELECT",
-  S = "S-LINE",
-  ["\19"] = "S-BLOCK",
+  n = { "NORMAL", "StlModeNormal" },
+  i = { "INSERT", "StlModeInsert" },
+  v = { "VISUAL", "StlModeVisual" },
+  V = { "V-LINE", "StlModeVisual" },
+  ["\22"] = { "V-BLOCK", "StlModeVisual" },
+  s = { "SELECT", "StlModeVisual" },
+  S = { "S-LINE", "StlModeVisual" },
+  ["\19"] = { "S-BLOCK", "StlModeVisual" },
+  c = { "COMMAND", "StlModeCommand" },
+  R = { "REPLACE", "StlModeReplace" },
+  t = { "TERMINAL", "StlModeTerminal" },
 }
 
-M.nvchad_icons = {
-  Array = "[]",
-  Boolean = "",
-  Calendar = "",
-  Class = "",
-  Codeium = "",
-  Color = "󰏘",
-  Constant = "",
-  Constructor = "",
-  Copilot = "",
-  Enum = "",
-  EnumMember = "",
-  Event = "",
-  Field = "󰜢",
-  File = "󰈙",
-  Folder = "󰉋",
-  Function = "󰊕",
-  Interface = "",
-  Keyword = "󰌋",
-  Method = "󰊕",
-  Module = "",
-  Namespace = "󰌗",
-  Null = "󰟢",
-  Number = "",
-  Object = "󰅩",
-  Operator = "󰆕",
-  Package = "",
-  Property = "󰜢",
-  Reference = "󰈇",
-  Snippet = "",
-  String = "󰉿",
-  Struct = "󰙅",
-  Table = "",
-  TabNine = "",
-  Tag = "",
-  Text = "",
-  TypeParameter = "",
-  Unit = "󰑭",
-  Value = "󰎠",
-  Version = "",
-  Variable = "",
-  Watch = "󰥔",
+local mode_links = {
+  StlModeNormal = "Directory",
+  StlModeInsert = "String",
+  StlModeVisual = "Statement",
+  StlModeCommand = "Constant",
+  StlModeReplace = "DiagnosticError",
+  StlModeTerminal = "DiagnosticHint",
 }
 
-M.lazyvim_icons = {
-  Array = "",
-  Boolean = "󰨙",
-  Class = "",
-  Codeium = "󰘦",
-  Color = "",
-  Control = "",
-  Collapsed = "",
-  Constant = "󰏿",
-  Constructor = "",
-  Copilot = "",
-  Enum = "",
-  EnumMember = "",
-  Event = "",
-  Field = "",
-  File = "",
-  Folder = "",
-  Function = "󰊕",
-  Interface = "",
-  Key = "",
-  Keyword = "",
-  Method = "󰊕",
-  Module = "",
-  Namespace = "󰦮",
-  Null = "",
-  Number = "󰎠",
-  Object = "",
-  Operator = "",
-  Package = "",
-  Property = "",
-  Reference = "",
-  Snippet = "",
-  String = "",
-  Struct = "󰆼",
-  TabNine = "󰏚",
-  Text = "",
-  TypeParameter = "",
-  Unit = "",
-  Value = "",
-  Variable = "󰀫",
-}
-
-M.git_icons = {
-  added = " ",
-  modified = " ",
-  removed = " ",
-}
-
-M.devicons_override = {
-  default_icon = {
-    icon = "󰈚",
-    name = "Default",
-    color = "#E06C75",
-  },
-  toml = {
-    icon = "",
-    name = "toml",
-    color = "#61AFEF",
-  },
-  tsx = {
-    icon = "",
-    name = "Tsx",
-    color = "#20c2e3",
-  },
-  gleam = {
-    icon = "",
-    name = "Gleam",
-    color = "#FFAFF3",
-  },
-  py = {
-    icon = "",
-    color = "#519ABA",
-    cterm_color = "214",
-    name = "Py",
-  },
-}
-
-local function render_filename()
-  local filename = vim.fn.expand("%:f")
-  local icon, icon_hl, _ = MiniIcons.get("file", filename)
-
-  -- TODO separate if the path is too long
-  if filename:len() > 30 then
-    local os_sep = package.config:sub(1, 1)
-    local parts = vim.split(filename, os_sep, { plain = true })
-
-    if #parts > 2 then
-      local actual_filename = parts[#parts]
-      filename = parts[1] .. os_sep .. ".." .. os_sep .. actual_filename
-    end
+local function set_highlights()
+  for group, target in pairs(mode_links) do
+    vim.api.nvim_set_hl(0, group, { link = target, default = true })
   end
-
-  if not icon and not icon_hl then
-    icon, icon_hl = M.devicons_override.default_icon.icon, M.devicons_override.default_icon.name
-  end
-
-  local output = filename .. " " .. color_utils.wrap_in_highlight(icon, icon_hl)
-
-  return output
 end
 
-function _G._statusline()
-  local mode = modes[vim.fn.mode()] or vim.fn.mode():upper()
-  local branch = vim.b.git_branch and "%#StlGit# " .. vim.b.git_branch .. " %*" or ""
-  local path = render_filename()
-
-  local diag = ""
-  local counts = vim.diagnostic.count(0) or {}
-  local labels = { " ", " ", " ", " " }
-  local hls = { "DiagnosticError", "DiagnosticWarn", "DiagnosticInfo", "DiagnosticHint" }
-  for i = 1, 4 do
-    if counts[i] and counts[i] > 0 then
-      diag = diag .. "%#" .. hls[i] .. "#" .. labels[i] .. counts[i] .. "%* "
-    end
-  end
-  local filetype = vim.bo.filetype
-
-  local rhs = "%="
-  if branch then
-    rhs = rhs .. branch
-  end
-
-  if diag then
-    rhs = rhs .. diag
-  end
-
-  if filetype ~= "" then
-    local sep = "   "
-    local line_count = vim.api.nvim_buf_line_count(0)
-    local current_cursor_and_line_max_size = math.floor(math.log(line_count, 10))
-
-    rhs = rhs ..
-    " %L lines" ..
-    sep .. string.format("%%-%dl:%%-%dc", current_cursor_and_line_max_size, current_cursor_and_line_max_size)
-    rhs = rhs .. sep .. filetype:upper() .. sep
-
-    if vim.bo.fileencoding ~= "" then
-      rhs = rhs .. vim.bo.fileencoding:upper()
-    end
-  end
-
-  local lhs = color_utils.wrap_in_highlight(" " .. mode .. " ", "StlMode")
-
-  --- return "%#StlMode# " .. mode .. " %*" .. branch .. " " .. path .. "%=" .. diag .. vim.bo.filetype .. " %l:%c"
-  return lhs .. " " .. "%=" .. path .. rhs
+local function hl(text, group)
+  return "%#" .. group .. "#" .. text .. "%*"
 end
 
--- vim.api.nvim_create_autocmd("BufEnter", {
---   callback = function()
---     local root = vim.fn.system("git rev-parse --show-toplevel 2>/dev/null"):gsub("%s+$", "")
---     if root ~= "" then
---       vim.b.git_branch = vim.fn.system("git branch --show-current 2>/dev/null"):gsub("%s+$", "")
---       vim.b.rel_path = vim.fn.expand("%:p"):sub(#root + 2)
---     else
---       vim.b.git_branch = nil
---       vim.b.rel_path = vim.fn.expand("%:p:~")
---     end
---   end,
--- })
---
--- vim.api.nvim_create_autocmd("DiagnosticChanged", {
---   callback = function()
---     vim.cmd("redrawstatus!")
---   end,
--- })
+local function escape(str)
+  return (str:gsub("%%", "%%%%"))
+end
 
--- vim.o.statusline = "%!v:lua._statusline()"
+local function render_mode()
+  local mode = vim.api.nvim_get_mode().mode
+  local label, group = unpack(modes[mode:sub(1, 1)] or { mode:upper(), "StlModeNormal" })
+
+  return hl(" " .. label .. " ", group)
+end
+
+local function render_git()
+  local head = vim.b.gitsigns_head
+
+  if not head or head == "" then
+    return ""
+  end
+
+  local status = vim.b.gitsigns_status
+  local text = tools.ui.icons.branch .. escape(head)
+
+  if status and status ~= "" then
+    text = text .. " " .. escape(status)
+  end
+
+  return hl(text, "DiagnosticOk") .. " "
+end
+
+local function render_project()
+  if vim.bo.buftype ~= "" then
+    return ""
+  end
+
+  local root = tools.get_path_root(vim.api.nvim_buf_get_name(0))
+
+  if not root then
+    return ""
+  end
+
+  local icon = MiniIcons.get("directory", root)
+
+  return icon .. " " .. escape(vim.fs.basename(root)) .. " › "
+end
+
+local function render_file_icon()
+  local name = vim.api.nvim_buf_get_name(0)
+
+  if name == "" then
+    return ""
+  end
+
+  local icon, group = MiniIcons.get("file", name)
+
+  return hl(icon, group) .. " "
+end
+
+M.render = function()
+  return table.concat({
+    render_mode(),
+    " ",
+    render_git(),
+    render_project(),
+    render_file_icon(),
+  })
+end
+
+set_highlights()
+
+local group = vim.api.nvim_create_augroup("personal.statusline", { clear = true })
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  desc = "Re-link statusline mode highlights after a colorscheme clears them",
+  group = group,
+  callback = set_highlights,
+})
+
+vim.api.nvim_create_autocmd("ModeChanged", {
+  desc = "Redraw the statusline so the mode label follows the current mode",
+  group = group,
+  command = "redrawstatus",
+})
+
+local stock = vim.api.nvim_get_option_info2("statusline", {}).default
+
+_G.Statusline = M
+
+vim.opt.statusline = "%{%v:lua.Statusline.render()%}" .. stock

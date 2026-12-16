@@ -1,33 +1,42 @@
 -- Escape insert mode with jj
 vim.keymap.set("i", "jj", "<Esc>")
 
-
 -- better up/down
 vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 vim.keymap.set({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 vim.keymap.set({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
-vim.keymap.set("n", "<S-h>", "<cmd>bprev<CR>", { desc = "Next buffer" })
-vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
-
--- <Tab> completion option
-vim.keymap.set('i', '<Tab>', function()
+vim.keymap.set("i", "<Tab>", function()
   if vim.fn.pumvisible() == 1 then
-    return '<C-y>'
+    return "<C-y>"
   end
 
-  return '<Tab>'
-end, { expr = true, desc = 'Completion: Accept completion or new line' })
+  if vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
 
--- Neovim News
-vim.keymap.set("n", "<leader>N", "<cmd>help news<cr>", { desc = "Neovim [N]ews" })
+  return "<Tab>"
+end, { expr = true, desc = "Accept completion, jump to next snippet placeholder, or insert tab" })
 
--- Vim pack keymap
-vim.keymap.set("n", "<leader>Pl", function()
-  vim.pack.update(nil, { offline = true })
-end, { desc = "[P]ack [l]ist" })
+vim.keymap.set("n", "<leader>bd", function()
+  local buf = vim.api.nvim_get_current_buf()
 
-vim.keymap.set("n", "<leader>Ps", function()
-  vim.pack.update(nil, { target = "lockfile" })
-end, { desc = "[P]ack [s]ync" })
+  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+    vim.api.nvim_win_call(win, function()
+      local alt = vim.fn.bufnr("#")
+
+      if alt > 0 and alt ~= buf and vim.fn.buflisted(alt) == 1 then
+        vim.cmd.buffer(alt)
+      else
+        vim.cmd.bprevious()
+      end
+
+      if vim.api.nvim_win_get_buf(win) == buf then
+        vim.cmd.enew()
+      end
+    end)
+  end
+
+  vim.cmd("confirm bdelete " .. buf)
+end, { desc = "Delete buffer, keep window" })

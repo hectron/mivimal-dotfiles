@@ -41,15 +41,14 @@ local ensure_installed = {
 treesitter.setup({})
 treesitter.install(ensure_installed)
 
-for _, parser in ipairs(ensure_installed) do
-  local filetypes = parser
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Start treesitter highlighting when a parser exists for the filetype",
+  group = vim.api.nvim_create_augroup("personal.treesitter", { clear = true }),
+  callback = function(event)
+    local lang = vim.treesitter.language.get_lang(event.match)
 
-  vim.treesitter.language.register(parser, filetypes)
-
-  vim.api.nvim_create_autocmd({ "FileType" }, {
-    pattern = filetypes,
-    callback = function(event)
-      vim.treesitter.start(event.buf, parser)
-    end,
-  })
-end
+    if lang and vim.treesitter.language.add(lang) then
+      vim.treesitter.start(event.buf, lang)
+    end
+  end,
+})
