@@ -46,11 +46,18 @@ vim.api.nvim_create_autocmd("LspProgress", {
       return
     end
 
+    --- @type vim.lsp.Client?
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+
+    if not client then
+      return
+    end
+
     vim.api.nvim_echo({ { value.message or "done" } }, false, {
-      id = "lsp." .. ev.data.client_id,
+      id = "lsp." .. client.id,
       kind = "progress",
       source = "vim.lsp",
-      title = value.title,
+      title = string.format("LspProgress(%s) %s", client.name, value.title),
       status = value.kind ~= "end" and "running" or "success",
       percent = value.percentage,
     })
