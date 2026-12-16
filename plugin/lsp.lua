@@ -42,9 +42,12 @@ vim.api.nvim_create_autocmd("LspProgress", {
   group = augroup,
   callback = function(ev)
     local value = ev.data.params.value
+    if value.kind == "begin" and not value.message then
+      return
+    end
 
     vim.api.nvim_echo({ { value.message or "done" } }, false, {
-      id = "lsp." .. ev.data.params.token,
+      id = "lsp." .. ev.data.client_id,
       kind = "progress",
       source = "vim.lsp",
       title = value.title,
