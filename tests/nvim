@@ -1,0 +1,34 @@
+#!/bin/sh
+# Start Neovim with this checkout as the mivimal config, so tests and manual
+# runs use this tree (including a worktree) instead of ~/.config/mivimal.
+# Arguments pass through to nvim. See :h $NVIM_APPNAME and :h xdg.
+
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+
+# The mise shim drops XDG_CONFIG_HOME, so run the real binary.
+nvim=$(mise which nvim 2>/dev/null || true)
+if [ -z "$nvim" ]; then
+  IFS=:
+  for dir in $PATH; do
+    case $dir in */mise/shims) continue ;; esac
+    if [ -x "$dir/nvim" ]; then
+      nvim=$dir/nvim
+      break
+    fi
+  done
+  unset IFS
+fi
+if [ -z "$nvim" ]; then
+  echo "tests/nvim: no nvim found outside the mise shims" >&2
+  exit 1
+fi
+
+config=$(mktemp -d)
+trap 'rm -rf "$config"' EXIT
+ln -s "$root" "$config/mivimal"
+
+status=0
+XDG_CONFIG_HOME=$config NVIM_APPNAME=mivimal "$nvim" "$@" || status=$?
+exit "$status"
