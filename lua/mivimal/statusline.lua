@@ -42,22 +42,14 @@ local function escape(str)
   return (str:gsub("%%", "%%%%"))
 end
 
-local function project_root(filepath)
-  local cached_root = vim.b.path_root
+local roots = {}
 
-  if cached_root then
-    return cached_root
+local function project_root(path)
+  if roots[path] == nil then
+    roots[path] = vim.fs.root(path, ".git") or false
   end
 
-  local root = vim.fs.root(filepath, { ".git" })
-
-  if not root then
-    return
-  end
-
-  vim.b.path_root = root
-
-  return root
+  return roots[path] or nil
 end
 
 local function render_mode()
