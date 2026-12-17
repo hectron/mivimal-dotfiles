@@ -6,16 +6,25 @@ tree-sitter = "latest"
 
 [tasks.fmt]
 description = "Format Lua with stylua"
-run = "stylua init.lua lua plugin lsp"
+run = "stylua init.lua lua plugin lsp tests"
 
 [tasks.lint]
 description = "Check Lua formatting"
-run = "stylua --check init.lua lua plugin lsp"
+run = "stylua --check init.lua lua plugin lsp tests"
 
 [tasks.smoke]
 description = "Start Neovim headless and fail on any startup output"
-run = "test -z \"$(NVIM_APPNAME=mivimal nvim --headless -c 'qa!' 2>&1)\""
+run = "test -z \"$(tests/nvim --headless -c 'qa!' 2>&1)\""
+
+[tasks.test]
+description = "Run each tests/*_test.lua inside the full config"
+run = '''
+for t in tests/*_test.lua; do
+  tests/nvim --headless -c "lua local ok, err = pcall(dofile, '$t'); if not ok then io.stderr:write(tostring(err), '\n'); vim.cmd('cquit 1') end; vim.cmd('qall!')" || exit 1
+  echo "ok $t"
+done
+'''
 
 [tasks.check]
-description = "Formatting check and startup smoke test"
-depends = ["lint", "smoke"]
+description = "Formatting check, startup smoke test, and tests"
+depends = ["lint", "smoke", "test"]

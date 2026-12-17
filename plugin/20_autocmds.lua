@@ -1,3 +1,6 @@
+-- Autocommands: code that runs on editor events (UI attach, yank, colorscheme).
+-- See :h autocmd.
+
 local augroup = vim.api.nvim_create_augroup("personal.base", { clear = true })
 
 vim.api.nvim_create_autocmd("UIEnter", {

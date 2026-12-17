@@ -1,3 +1,6 @@
+-- conform.nvim: formats on save with stylua, falling back to the LSP.
+-- See :h conform.
+
 vim.pack.add({
   "https://github.com/stevearc/conform.nvim",
 })

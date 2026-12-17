@@ -1,3 +1,6 @@
+-- rose-pine colorscheme with a transparent background.
+-- See :h :colorscheme.
+
 vim.pack.add({
   {
     src = "https://github.com/rose-pine/neovim",

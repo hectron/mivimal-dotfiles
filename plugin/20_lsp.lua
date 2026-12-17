@@ -1,3 +1,6 @@
+-- LSP client: enables the servers in lsp/ and sets attach and progress behavior.
+-- See :h lsp-quickstart.
+
 vim.lsp.config("*", {
   capabilities = {
     textDocument = {

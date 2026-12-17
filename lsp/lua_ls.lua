@@ -1,3 +1,6 @@
+-- lua-language-server, set up for Neovim config and plugin code.
+-- See :h lsp-config.
+
 local function is_neovim_lua(root)
   if not root then
     return true

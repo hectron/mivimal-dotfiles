@@ -1,3 +1,6 @@
+-- obsidian.nvim, loaded on first use: <Leader>o, :Obsidian, or a vault note.
+-- See :h obsidian.
+
 vim.pack.add({ "https://github.com/obsidian-nvim/obsidian.nvim" }, { load = false })
 
 local workspaces = vim

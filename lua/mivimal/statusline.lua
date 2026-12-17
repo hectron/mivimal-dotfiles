@@ -1,4 +1,9 @@
+-- Statusline renderer: mode, git branch, project, and file icon.
+-- Required by plugin/40_statusline.lua.
+
 local M = {}
+
+local branch_icon = " "
 
 local modes = {
   n = { "NORMAL", "StlModeNormal" },
@@ -23,7 +28,7 @@ local mode_links = {
   StlModeTerminal = "DiagnosticHint",
 }
 
-local function set_highlights()
+M.set_highlights = function()
   for group, target in pairs(mode_links) do
     vim.api.nvim_set_hl(0, group, { link = target, default = true })
   end
@@ -35,6 +40,16 @@ end
 
 local function escape(str)
   return (str:gsub("%%", "%%%%"))
+end
+
+local roots = {}
+
+local function project_root(path)
+  if roots[path] == nil then
+    roots[path] = vim.fs.root(path, ".git") or false
+  end
+
+  return roots[path] or nil
 end
 
 local function render_mode()
@@ -52,7 +67,7 @@ local function render_git()
   end
 
   local status = vim.b.gitsigns_status
-  local text = tools.ui.icons.branch .. escape(head)
+  local text = branch_icon .. escape(head)
 
   if status and status ~= "" then
     text = text .. " " .. escape(status)
@@ -66,7 +81,13 @@ local function render_project()
     return ""
   end
 
-  local root = tools.get_path_root(vim.api.nvim_buf_get_name(0))
+  local name = vim.api.nvim_buf_get_name(0)
+
+  if name == "" then
+    return ""
+  end
+
+  local root = project_root(name)
 
   if not root then
     return ""
@@ -99,24 +120,4 @@ M.render = function()
   })
 end
 
-set_highlights()
-
-local group = vim.api.nvim_create_augroup("personal.statusline", { clear = true })
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-  desc = "Re-link statusline mode highlights after a colorscheme clears them",
-  group = group,
-  callback = set_highlights,
-})
-
-vim.api.nvim_create_autocmd("ModeChanged", {
-  desc = "Redraw the statusline so the mode label follows the current mode",
-  group = group,
-  command = "redrawstatus",
-})
-
-local stock = vim.api.nvim_get_option_info2("statusline", {}).default
-
-_G.Statusline = M
-
-vim.opt.statusline = "%{%v:lua.Statusline.render()%}" .. stock
+return M

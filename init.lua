@@ -1,4 +1,15 @@
-require("options")
-require("globals")
-require("keymaps")
-require("autos")
+-- mivimal: a Neovim config that prefers what ships with Neovim.
+--
+-- Neovim runs this file first, then sources every file in plugin/ in
+-- alphabetical order (:h load-plugins). The number prefix is the load stage:
+--
+--   plugin/10_*      options; sets <Leader> before anything maps it
+--   plugin/20_*      stock wiring: autocmds, keymaps, diagnostics, LSP
+--   plugin/30_*      one file per plugin, installed with vim.pack (:h vim.pack)
+--   plugin/40_*      UI built on stock and plugin pieces
+--
+--   lsp/<name>.lua   one language server per file (:h lsp-config)
+--   after/ftplugin/  per-filetype settings (:h ftplugin)
+--   lua/mivimal/     modules that plugin/ files require (:h lua-module-load)
+--
+-- See README.md for the full layout.
