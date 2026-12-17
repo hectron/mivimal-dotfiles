@@ -23,7 +23,7 @@ Server configurations live in the `./lsp` directory, one file per server, using 
 
 1. Install new LSP via [mise][mise]
 1. Add `lsp/<name>.lua` returning at least `cmd`, `filetypes`, and `root_markers`. [nvim-lspconfig's `lsp/` directory](https://github.com/neovim/nvim-lspconfig/tree/master/lsp) is a good reference.
-1. Enable the LSP by adding an entry to the `vim.lsp.enable` table in `plugin/lsp.lua`.
+1. Enable the LSP by adding an entry to the `vim.lsp.enable` table in `plugin/20_lsp.lua`.
 
 [mise]: https://mise.jdx.dev/
 
