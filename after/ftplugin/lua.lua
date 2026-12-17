@@ -1,3 +1,6 @@
+-- Lua buffers: fold with treesitter.
+-- See :h ftplugin.
+
 local window = vim.wo[0][0]
 window.foldmethod = "expr"
 window.foldexpr = vim.treesitter.foldexpr

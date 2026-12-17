@@ -1,3 +1,6 @@
+-- Small mini.nvim modules: text objects, icons, autopairs, surround (gs*).
+-- See :h mini.ai, :h mini.icons, :h mini.pairs, and :h mini.surround.
+
 local mini = function(plugin)
   return "https://github.com/nvim-mini/" .. plugin
 end

@@ -13,6 +13,22 @@ In order to get started with core tooling, make sure that [mise][mise] is instal
 mise install
 ```
 
+## Structure
+
+Neovim sources `init.lua`, then every file in `plugin/` in alphabetical order. The number prefix is the load stage:
+
+- `plugin/10_*` — options; sets `<Leader>` before anything maps it
+- `plugin/20_*` — stock wiring: autocommands, keymaps, diagnostics, and LSP
+- `plugin/30_*` — one file per plugin, installed with `vim.pack`
+- `plugin/40_*` — UI built on stock and plugin pieces
+
+`plugin/` files only wire things up. Code with its own interface lives in `lua/mivimal/`, so it can be required and tested.
+
+> [!NOTE]
+> **Why `plugin/` instead of `lua/`?** Neovim sources `plugin/` files on its own, so `init.lua` needs no `require` list, and an error in one file doesn't stop the rest from loading. `lua/` is one namespace shared with every plugin, so a top-level `lua/options.lua` would shadow any plugin module named `options`. Modules under `lua/mivimal/` can't collide.
+
+`mise run check` runs the formatting check, a startup smoke test, and the tests in `tests/` against this checkout. `tests/nvim` starts Neovim with this checkout as the config, which is handy in a worktree.
+
 ## Additional tooling
 
 In order to enhance Neovim, we need to install tools which provide functionality such as LSPs, Formatters, Linters, etc.

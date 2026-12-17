@@ -1,3 +1,6 @@
+-- Options: stock behavior, set first so <Leader> exists before any mapping.
+-- See :h option-list and :h mapleader.
+
 vim.g.mapleader = " " --- <space> is leader
 
 vim.opt.cursorline = true

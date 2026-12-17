@@ -1,3 +1,6 @@
+-- Statusline: draws lua/mivimal/statusline.lua, then Neovim's stock statusline.
+-- See :h 'statusline'.
+
 local statusline = require("mivimal.statusline")
 
 statusline.set_highlights()

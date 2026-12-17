@@ -1,3 +1,6 @@
+-- mini.clue: shows the next possible keys after a prefix like <Leader>.
+-- See :h mini.clue.
+
 vim.pack.add({ "https://github.com/nvim-mini/mini.clue" })
 
 local miniclue = require("mini.clue")

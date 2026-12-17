@@ -1,3 +1,6 @@
+-- Keymaps not tied to a plugin. Plugin keys live in that plugin's file.
+-- See :h vim.keymap.set().
+
 -- Escape insert mode with jj
 vim.keymap.set("i", "jj", "<Esc>")
 

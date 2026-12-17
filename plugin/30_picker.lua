@@ -1,3 +1,6 @@
+-- fzf-lua: fuzzy finding for files, grep, buffers, help, and diagnostics.
+-- See :h fzf-lua-buffers-and-files.
+
 vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
 
 require("fzf-lua").setup()

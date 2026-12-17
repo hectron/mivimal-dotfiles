@@ -1,3 +1,6 @@
+-- Statusline renderer: mode, git branch, project, and file icon.
+-- Required by plugin/40_statusline.lua.
+
 local M = {}
 
 local branch_icon = " "

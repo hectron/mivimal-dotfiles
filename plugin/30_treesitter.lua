@@ -1,3 +1,6 @@
+-- nvim-treesitter: installs parsers; highlighting starts per filetype.
+-- See :h nvim-treesitter-intro and :h vim.treesitter.start().
+
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
 vim.api.nvim_create_autocmd("PackChanged", {

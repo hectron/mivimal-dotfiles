@@ -1,3 +1,6 @@
+-- Diagnostics: how errors and warnings from LSP servers are shown.
+-- See :h vim.diagnostic.config().
+
 vim.diagnostic.config({
   severity_sort = true,
   virtual_text = { current_line = true },
