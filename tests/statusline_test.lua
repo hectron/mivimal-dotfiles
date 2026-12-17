@@ -39,6 +39,13 @@ test("shows no project for a file outside git", function()
   assert(not line:find(" › ", 1, true), ("expected no project in %q"):format(line))
 end)
 
+test("shows the new project after :saveas into another repo", function()
+  vim.cmd.edit(repo("before") .. "/file.txt")
+  expect_project("before")
+  vim.cmd.saveas({ repo("after") .. "/file.txt", mods = { silent = true } })
+  expect_project("after")
+end)
+
 if #failures > 0 then
   error(table.concat(failures, "\n"), 0)
 end
